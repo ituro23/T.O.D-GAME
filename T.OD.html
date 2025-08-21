@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Truth or Dare Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: rgba(233, 4, 4, 0.6);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    button {
+      background: #2d8049;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #fff;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #043f23;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Truth or Dare 🎲</h1>
+    <button onclick="getTruth()">Truth</button>
+    <button onclick="getDare()">Dare</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const truths = [
+      "What’s your biggest dream?",
+      "Have you ever lied to a close friend?",
+      "What’s the most embarrassing thing you’ve ever done?",
+      "Who do you secretly admire?",
+      "what the biggest fear of u'r life?",
+      "who is u'r crush of all the time"
+    ];
+
+    const dares = [
+      "dance like a gorilla.",
+      "Sing your favorite childhood song.",
+      "Dance like nobody’s watching for 20 seconds.",
+      "Talk in a funny accent for the next 2 minutes.",
+      "Do your best animal impression.",
+      "Eat raw meat and egg yolk."
+    ];
+
+    function getTruth() {
+      const randomTruth = truths[Math.floor(Math.random() * truths.length)];
+      document.getElementById("output").innerText = "Truth: " + randomTruth;
+    }
+
+    function getDare() {
+      const randomDare = dares[Math.floor(Math.random() * dares.length)];
+      document.getElementById("output").innerText = "Dare: " + randomDare;
+    }
+  </script>
+</body>
+</html>
